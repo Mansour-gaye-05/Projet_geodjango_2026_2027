@@ -1,0 +1,17 @@
+
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}<title>Sante Thies</title>{% endblock %}
+
+{% block content %}
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'etablissement_list' %}">Liste des Etablissements</a></li>
+        </ul>
+    </nav>
+    <h1>Bienvenue sur le SIG Sante Thies</h1>
+    <p>Explorer notre carte interactive pour decouvrir les etablissements de sante à Thies</p>
+    <img src="{% static 'images/Logo.jpg' %}" alt="Logo du SIG Sante Thies" class="image">
+{% endblock %}
