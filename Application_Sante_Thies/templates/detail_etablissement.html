@@ -9,5 +9,8 @@
     <div class="container">
         <h1>{{ etablissement.nom }}</h1>
         <p>Categorie: {{ etablissement.categorie.nom }}</p>
+        <button onclick="history.back()" class="btn-retour">
+            ← Retour
+        </button>
     </div>    
 {% endblock %}
