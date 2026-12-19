@@ -9,6 +9,9 @@
 {% block content %}
     <div class="container">
         <h1>Liste des Etablissements</h1>
+        <button onclick="history.back()" class="btn-retour">
+            ← Retour
+        </button>
         <ul>
             {% for etablissement in etablissement %}
                 <a class="nav-link" href="{% url 'detail_etablissement' etablissement.id %}">
@@ -16,8 +19,5 @@
                 </a>
             {% endfor %}
         </ul>
-        <button onclick="history.back()" class="btn-retour">
-            ← Retour
-        </button>
     </div>
 {% endblock %}

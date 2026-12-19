@@ -1,7 +1,9 @@
 
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
-from Application_Sante_Thies.models import Etablissement
+from Application_Sante_Thies.models import Etablissement, Commune
 from .forms import EtablissementForm, EtablissementModelForm
+import json
 
 
 # Create your views here.
@@ -42,3 +44,51 @@ def creer_etablissement(request):
 
 def carte(request):
     return render(request, 'carte.html')
+
+
+
+def geojson_data(request):
+    geojson = {
+        "type": "FeatureCollection",
+        "features": []
+    }
+
+# 1. Récupération des communes
+    communes = Commune.objects.exclude(poly__isnull=True)
+
+    for commune in communes:
+        geojson['features'].append({
+            "type": "Feature",
+            "properties": {
+                "nom": commune.nom,
+                "type": "etablissement"
+            },
+            "geometry": json.loads(commune.poly.geojson)
+        })
+
+    # 2. Récupération des établissements
+    etablissements = Etablissement.objects.select_related('categorie').all()
+
+    for eta in etablissements:
+        geojson['features'].append({
+            "type": "Feature",
+            "properties": {
+                "nom": eta.nom,
+                "categorie_nom": eta.categorie.nom,
+                "type": "etablissement"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    eta.geom.x,
+                    eta.geom.y
+                ]
+            }
+        })
+
+    return JsonResponse(
+        geojson,
+        json_dumps_params={
+            "ensure_ascii": False
+        }
+    )

@@ -1,6 +1,7 @@
 {# Load the tag library #}
 {% load django_bootstrap5 %}
 {% load static %}
+{% load leaflet_tags %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +15,10 @@
 
     {% block title %}App Sante Thies{% endblock %}
     
+    {% block head %}
+     
+    {% endblock %}
+        
 </head>
 <body>
     {% block content %}

@@ -2,16 +2,26 @@
 
 {% extends 'base.html' %}
 
+{% load leaflet_tags %}
+
 {% load static %}
 
 {% block title %}<title>Voir la carte</title>{% endblock %}
 
+{% block head %}
+    {% leaflet_css %}
+    {% leaflet_js %}
+    <script src="{% static 'js/map.js' %}"></script>
+{% endblock %}
+
 {% block content %}
-    <div>
+    <div style="width: 100%; height: 600px;">
         <h1>La carte des établissements</h1>
         <button onclick="history.back()" class="btn-retour">
             ← Retour
         </button>
+        {% leaflet_map "Carte Thies" %}
+
     </div>
 
 {% endblock %}
